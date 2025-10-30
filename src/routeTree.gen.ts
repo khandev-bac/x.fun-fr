@@ -10,33 +10,149 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SettingsIndexRouteImport } from './routes/settings/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as AboutIndexRouteImport } from './routes/about/index'
+import { Route as DashboardWatchlistRouteImport } from './routes/dashboard/watchlist'
+import { Route as DashboardTrendingRouteImport } from './routes/dashboard/trending'
+import { Route as DashboardChatRouteImport } from './routes/dashboard/chat'
+import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
+import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
+import { Route as About_layoutRouteImport } from './routes/about/__layout'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsIndexRoute = SettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AboutRoute,
+} as any)
+const DashboardWatchlistRoute = DashboardWatchlistRouteImport.update({
+  id: '/dashboard/watchlist',
+  path: '/dashboard/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardTrendingRoute = DashboardTrendingRouteImport.update({
+  id: '/dashboard/trending',
+  path: '/dashboard/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardChatRoute = DashboardChatRouteImport.update({
+  id: '/dashboard/chat',
+  path: '/dashboard/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignUpRoute = AuthSignUpRouteImport.update({
+  id: '/auth/sign-up',
+  path: '/auth/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignInRoute = AuthSignInRouteImport.update({
+  id: '/auth/sign-in',
+  path: '/auth/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const About_layoutRoute = About_layoutRouteImport.update({
+  id: '/__layout',
+  getParentRoute: () => AboutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof About_layoutRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/dashboard/chat': typeof DashboardChatRoute
+  '/dashboard/trending': typeof DashboardTrendingRoute
+  '/dashboard/watchlist': typeof DashboardWatchlistRoute
+  '/about/': typeof AboutIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/settings': typeof SettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutIndexRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/dashboard/chat': typeof DashboardChatRoute
+  '/dashboard/trending': typeof DashboardTrendingRoute
+  '/dashboard/watchlist': typeof DashboardWatchlistRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/settings': typeof SettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about/__layout': typeof About_layoutRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/dashboard/chat': typeof DashboardChatRoute
+  '/dashboard/trending': typeof DashboardTrendingRoute
+  '/dashboard/watchlist': typeof DashboardWatchlistRoute
+  '/about/': typeof AboutIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/settings/': typeof SettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/dashboard/chat'
+    | '/dashboard/trending'
+    | '/dashboard/watchlist'
+    | '/about/'
+    | '/dashboard'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/dashboard/chat'
+    | '/dashboard/trending'
+    | '/dashboard/watchlist'
+    | '/dashboard'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/about/__layout'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/dashboard/chat'
+    | '/dashboard/trending'
+    | '/dashboard/watchlist'
+    | '/about/'
+    | '/dashboard/'
+    | '/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthSignInRoute: typeof AuthSignInRoute
+  AuthSignUpRoute: typeof AuthSignUpRoute
+  DashboardChatRoute: typeof DashboardChatRoute
+  DashboardTrendingRoute: typeof DashboardTrendingRoute
+  DashboardWatchlistRoute: typeof DashboardWatchlistRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  SettingsIndexRoute: typeof SettingsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +164,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/': {
+      id: '/settings/'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/dashboard/watchlist': {
+      id: '/dashboard/watchlist'
+      path: '/dashboard/watchlist'
+      fullPath: '/dashboard/watchlist'
+      preLoaderRoute: typeof DashboardWatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/trending': {
+      id: '/dashboard/trending'
+      path: '/dashboard/trending'
+      fullPath: '/dashboard/trending'
+      preLoaderRoute: typeof DashboardTrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/chat': {
+      id: '/dashboard/chat'
+      path: '/dashboard/chat'
+      fullPath: '/dashboard/chat'
+      preLoaderRoute: typeof DashboardChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/sign-up': {
+      id: '/auth/sign-up'
+      path: '/auth/sign-up'
+      fullPath: '/auth/sign-up'
+      preLoaderRoute: typeof AuthSignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/sign-in': {
+      id: '/auth/sign-in'
+      path: '/auth/sign-in'
+      fullPath: '/auth/sign-in'
+      preLoaderRoute: typeof AuthSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/__layout': {
+      id: '/about/__layout'
+      path: ''
+      fullPath: '/about'
+      preLoaderRoute: typeof About_layoutRouteImport
+      parentRoute: typeof AboutRoute
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthSignInRoute: AuthSignInRoute,
+  AuthSignUpRoute: AuthSignUpRoute,
+  DashboardChatRoute: DashboardChatRoute,
+  DashboardTrendingRoute: DashboardTrendingRoute,
+  DashboardWatchlistRoute: DashboardWatchlistRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  SettingsIndexRoute: SettingsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
